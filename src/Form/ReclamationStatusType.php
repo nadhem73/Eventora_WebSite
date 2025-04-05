@@ -15,11 +15,15 @@ class ReclamationStatusType extends AbstractType
         $builder
             ->add('statut', ChoiceType::class, [
                 'choices' => [
-                    'En attente' => 'En attente',
-                    'En cours' => 'En cours',
-                    'Résolu' => 'Résolu',
+                    'En attente' => 'en_attente',  // Clé = affichage, Valeur = ce qui est stocké
+                    'En cours' => 'en_cours',
+                    'Résolu' => 'resolu',
+                    'Rejetée' => 'rejetée'
                 ],
                 'label' => 'Statut',
+                'attr' => ['class' => 'form-select'],
+                'required' => true,
+                'placeholder' => 'Choisir un statut', // Optionnel, pour éviter une soumission vide
             ]);
     }
 
