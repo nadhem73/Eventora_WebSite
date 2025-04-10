@@ -89,7 +89,7 @@
                     <a class="nav-link" href="#">
                         <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
                             <i class="fas fa-box text-dark"></i>
-                        </div>
+                        </ six>
                         <span class="nav-link-text ms-1">Packs</span>
                     </a>
                 </li>
@@ -163,7 +163,7 @@
             </div>
         </nav>
 
-<div class="container-fluid py-4">
+        <div class="container-fluid py-4">
             <div class="row">
                 {% for feedback in feedbacks %}
                     <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
@@ -185,7 +185,12 @@
                                 </div>
                             </div>
                             <div class="card-footer p-3">
+                                <a href="{{ path('admin_feedback_show', {'id': feedback.id}) }}" class="btn btn-sm btn-info">Détails</a>
                                 <a href="{{ path('admin_feedback_edit_recommend', {'id': feedback.id}) }}" class="btn btn-sm btn-primary">Modifier</a>
+                                <a href="#" class="btn btn-sm btn-danger" onclick="if(confirm('Voulez-vous vraiment supprimer ce feedback ?')) { document.getElementById('delete-form-{{ feedback.id }}').submit(); } return false;">Supprimer</a>
+                                <form id="delete-form-{{ feedback.id }}" method="post" action="{{ path('admin_feedback_delete', {'id': feedback.id}) }}" style="display: none;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ feedback.id) }}">
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -209,17 +214,20 @@
             height: 1.25em;
         }
         .form-check .recommend-yes {
-            background-color: #28a745 !important; /* Vert pour "oui" */
+            background-color: #28a745 !important;
             border-color: #28a745 !important;
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e") !important;
         }
         .form-check .recommend-no {
-            background-color: #dc3545 !important; /* Rouge pour "non" ou vide */
+            background-color: #dc3545 !important;
             border-color: #dc3545 !important;
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 6l8 8m0-8l-8 8'/%3e%3c/svg%3e") !important;
         }
         .form-check .recommend-checkbox:disabled {
             opacity: 0.8;
+        }
+        .card-footer .btn {
+            margin-right: 5px; /* Ajoute un petit espace entre les boutons */
         }
     </style>
 {% endblock %}
