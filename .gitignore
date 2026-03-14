@@ -56,3 +56,6 @@ config/credentials.json
 test_twilio.php
 test_brevo_email.php
 test_google_client.php
+
+# Discord bot with secrets
+EventoraHelpBot/
