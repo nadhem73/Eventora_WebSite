@@ -19,6 +19,26 @@
 /phpunit.xml
 ###< symfony/phpunit-bridge ###
 
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+.phpunit.result.cache
+###< phpunit/phpunit ###
+
+###> symfony/phpunit-bridge ###
+.phpunit.result.cache
+/phpunit.xml
+###< symfony/phpunit-bridge ###
+
 ###> symfony/asset-mapper ###
 /public/assets/
 /assets/vendor/
@@ -27,3 +47,12 @@ venv/
 
 # Large video files
 /public/images/eventora.mp4
+
+# Sensitive files
+.env
+.env.dev
+.env.test
+config/credentials.json
+test_twilio.php
+test_brevo_email.php
+test_google_client.php
